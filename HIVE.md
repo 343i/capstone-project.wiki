@@ -241,3 +241,117 @@ create external table scenario8_external(client_id string,sex string,age int) ro
 ```mysql
 insert overwrite table scenario8_external select * from scenario8_internal;
 ```
+
+## Partitioning:
+
+ ```mysql
+ create table hive_luxuryloanportfolio
+ (
+     loan_id                                 string,
+     funded_amount                           int,
+     funded_date                             string,
+     duration_years                          int,
+     duration_months                         int,
+     10yrs_treasury_index_date_funded        double,
+     interest_rate_percent                    double,
+     interest_rate                            double,
+     payments                                double,
+     total_past_payment                      int,
+     loan_balance                            double,
+     property_value                          int,
+     purpose                                 string,
+     firstname                               string,
+     middlename                              string,
+     lastname                                string,
+     social                                  string,
+     phone                                   string,
+     title                                   string,
+     employement_length                      int,
+     building_class_category                 string,
+     tax_class_at_present                    string,
+     building_class_at_present               string,
+     address1                                string,
+     address2                                int,
+     zipcode                                 int,
+     city                                    string,
+     state                                   string,
+     totalunits                              int,
+     land_square_feet                        int,
+     gross_square_feet                       int,
+     tax_class_at_time_of_sale               int
+ )row format delimited fields terminated by ',';
+ ```
+
+ ```mysql
+ load data inpath 'hdfs_capstone_project/luxuryloanportfolio.csv' into table hive_luxuryloanportfolio;
+ ```
+
+ ```
+ set hive.exec.dynamic.partition=true;
+ set hive.exec.dynamic.partition.mode=nonstrict;
+ ```
+
+ ```mysql
+ create table hive_luxuryloanportfolio_partition
+ (
+     loan_id                                 string,
+     funded_amount                           int,
+     interest_rate_percent                    double,
+     interest_rate                            double,
+     loan_balance                            double,
+     property_value                          int,
+     firstname                               string,
+     lastname                                string
+ ) partitioned by (purpose string) row format delimited fields terminated by ',' ;
+ ```
+
+ ```mysql
+ insert overwrite table hive_luxuryloanportfolio_partition partition(purpose) select loan_id,funded_amount,interest_rate_percent,interest_rate,loan_balance,property_value,firstname,lastname,purpose from hive_luxuryloanportfolio limit 25;
+ ```
+
+### Scenario 1: Highest Interest rate by loan id wise and only for home Loan.
+**`HIVE query:`**
+```mysql
+select loan_id,interest_rate_percent,purpose from hive_luxuryloanportfolio_partition where purpose='home' order by interest_rate_percent desc;
+```
+ **`output:`**
+```hive
+loan_id interest_rate_percent   purpose
+LL0001586       4.828   home
+Time taken: 19.437 seconds, Fetched: 1 row(s)
+```
+
+## Buckets:
+```mysql
+ create table hive_luxuryloanportfolio_bucket
+ (
+     loan_id                                 string,
+     funded_amount                           int,
+     interest_rate_percent                    double,
+     interest_rate                            double,
+     loan_balance                            double,
+     property_value                          int,
+     firstname                               string,
+     lastname                                string,
+     purpose                                 string
+ ) clustered by (purpose) into 3 buckets row format delimited fields terminated by ',' ;
+ ```
+
+ ```mysql
+ insert overwrite table hive_luxuryloanportfolio_bucket select loan_id,funded_amount,interest_rate_percent,interest_rate,loan_balance,property_value,firstname,lastname,purpose from hive_luxuryloanportfolio;
+ ```
+
+ ```
+ set hive.enforce.bucketing=true
+ ```
+
+ ```mysql
+ select loan_id,interest_rate_percent,purpose from hive_luxuryloanportfolio_bucket tablesample (bucket 2 out of 3 on purpose where purpose='home' order by interest_rate_percent desc;
+ ```
+
+**`output:`**
+```hive
+loan_id interest_rate_percent   purpose
+LL0001586       4.828   home
+Time taken: 29.437 seconds, Fetched: 1 row(s)
+```
