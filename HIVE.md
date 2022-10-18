@@ -312,6 +312,7 @@ insert overwrite table scenario8_external select * from scenario8_internal;
  ```mysql
  load data inpath 'hdfs_capstone_project/luxuryloanportfolio.csv' into table hive_luxuryloanportfolio;
  ```
+## Partitioning:
 
  ```
  set hive.exec.dynamic.partition=true;
