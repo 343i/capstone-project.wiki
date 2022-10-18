@@ -47,7 +47,8 @@ create table luxuryloanportfolio
 ### Scenario 1: Highest Interest rate by loan id wise and only for home Loan.
 **`MySQL query:`**
 ```mysql
-select loan_id,interest_rate_percent,purpose from luxuryloanportfolio where purpose='home' order by interest_rate_percent desc limit 1;
+select loan_id,interest_rate_percent,purpose from luxuryloanportfolio
+where purpose='home' order by interest_rate_percent desc limit 1;
 ```
  **`output:`**
 ```mysql
