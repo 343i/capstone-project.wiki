@@ -335,7 +335,8 @@ terminated by ',' ;
  ```
 
  ```mysql
-insert overwrite table hive_luxuryloanportfolio_partition
+insert overwrite table
+hive_luxuryloanportfolio_partition
 partition(purpose) select loan_id,funded_amount,
 interest_rate_percent,interest_rate,
 loan_balance,property_value,
@@ -346,7 +347,9 @@ from hive_luxuryloanportfolio limit 25;
 ### Scenario 1: Highest Interest rate by loan id wise and only for home Loan.
 **`HIVE query:`**
 ```mysql
-select loan_id,interest_rate_percent,purpose from hive_luxuryloanportfolio_partition where purpose='home' order by interest_rate_percent desc;
+select loan_id,interest_rate_percent,purpose
+from hive_luxuryloanportfolio_partition
+where purpose='home' order by interest_rate_percent desc;
 ```
  **`output:`**
 ```hive
@@ -368,7 +371,8 @@ Time taken: 19.437 seconds, Fetched: 1 row(s)
      firstname                               string,
      lastname                                string,
      purpose                                 string
- ) clustered by (purpose) into 3 buckets row format delimited fields terminated by ',' ;
+ ) clustered by (purpose) into 3 buckets
+row format delimited fields terminated by ',' ;
  ```
 
  ```mysql
