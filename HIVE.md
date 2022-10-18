@@ -47,15 +47,21 @@ Time taken: 29.977 seconds, Fetched: 1 row(s)
 ```
 **`HIVE query to store output in internal table:`**
 ```mysql
-create table sceanrio1_internal as select loan_id,interest_rate_percent,purpose from luxuryloanportfolio where purpose='home' order by interest_rate_percent desc limit 1;
+create table sceanrio1_internal as
+select loan_id,interest_rate_percent,purpose
+from luxuryloanportfolio where purpose='home'
+order by interest_rate_percent desc limit 1;
 ```
 **`HIVE query to create an external table:`**
 ```mysql
-create external table scenario1_external(loan_id int,interest_rate_percent decimal,purpose string) row format delimited fields terminated by ',' location '/user/hive/warehouse/scenario1_internal/scenario1_external.txt';
+create external table scenario1_external(loan_id int,interest_rate_percent decimal,purpose string)
+row format delimited fields terminated by ','
+location '/user/hive/warehouse/scenario1_internal/scenario1_external.txt';
 ```
 **`HIVE query to insert overwrite contents of internal table in external table:`**
 ```mysql
-insert overwrite table scenario1_external select * from scenario1_internal;
+insert overwrite table scenario1_external
+select * from scenario1_internal;
 ```
 
 ### Scenario 2: What is loan amount property wise and the purpose of Loan.
@@ -81,16 +87,21 @@ Time taken: 0.108 seconds, Fetched: 10 row(s)
 ```
 **`HIVE query to store output in internal table:`**
 ```mysql
-create table sceanrio2_internal as select funded_amount,property_value,purpose from luxuryloanportfolio limit 10;
+create table sceanrio2_internal as
+select funded_amount,property_value,purpose
+from luxuryloanportfolio limit 10;
 ;
 ```
 **`HIVE query to create an external table:`**
 ```mysql
-create external table scenario2_external(funded_amount int,property_value int,purpose string) row format delimited fields terminated by ',' location '/user/hive/warehouse/scenario2_internal/scenario2_external.txt';
+create external table scenario2_external(funded_amount int,property_value int,purpose string)
+row format delimited fields terminated by ','
+location '/user/hive/warehouse/scenario2_internal/scenario2_external.txt';
 ```
 **`HIVE query to insert overwrite contents of internal table in external table:`**
 ```mysql
-insert overwrite table scenario2_external select * from scenario2_internal;
+insert overwrite table scenario2_external
+select * from scenario2_internal;
 ```
 
 ### Scenario 3: What is the type of loan customers take Highly?
