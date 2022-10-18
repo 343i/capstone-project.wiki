@@ -345,7 +345,7 @@ firstname,lastname,purpose
 from hive_luxuryloanportfolio limit 25;
  ```
 
-### Scenario 1: Highest Interest rate by loan id wise and only for home Loan.
+#### Scenario 1: Highest Interest rate 
 **`HIVE query:`**
 ```mysql
 select loan_id,interest_rate_percent,purpose
