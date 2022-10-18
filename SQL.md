@@ -63,7 +63,8 @@ where purpose='home' order by interest_rate_percent desc limit 1;
 ### Scenario 2: What is loan amount property wise and the purpose of Loan.
 **`MySQL query:`**
 ```mysql
-select funded_amount,property_value,purpose from luxuryloanportfolio limit 10;
+select funded_amount,property_value,
+purpose from luxuryloanportfolio limit 10;
 ```
  **`output:`**
 ```mysql
@@ -86,7 +87,10 @@ select funded_amount,property_value,purpose from luxuryloanportfolio limit 10;
 ### Scenario 3: What is the type of loan customers take Highly?
 **`MySQL query:`**
 ```mysql
-select purpose,count(purpose) as loan_count from luxuryloanportfolio group by purpose order by loan_count desc limit 1;
+select purpose,count(purpose) as
+loan_count from luxuryloanportfolio
+group by purpose
+order by loan_count desc limit 1;
 ```
  **`output:`**
 ```mysql
@@ -100,7 +104,9 @@ select purpose,count(purpose) as loan_count from luxuryloanportfolio group by pu
 ### Scenario 4: Highest interest rate by home loan with loan balance
 **`MySQL query:`**
 ```mysql
-select interest_rate,loan_balance from luxuryloanportfolio where purpose='home' order by interest_rate desc limit 1;
+select interest_rate,loan_balance
+from luxuryloanportfolio where purpose='home'
+order by interest_rate desc limit 1;
 ```
  **`output:`**
 ```mysql
@@ -114,7 +120,8 @@ select interest_rate,loan_balance from luxuryloanportfolio where purpose='home' 
 ### Scenario 5: Highest interest rate by home loan with loan balance
 **`MySQL query:`**
 ```mysql
-select firstname,lastname,interest_rate_percent from luxuryloanportfolio where interest_rate_percent>5;                              
+select firstname,lastname,interest_rate_percent
+from luxuryloanportfolio where interest_rate_percent>5;                              
 ```
  **`output:`**
 ```mysql
@@ -152,7 +159,9 @@ load data local infile '~/local_capstone_project/completedtrans.csv' into table 
 ### Scenario 6: Total number of transaction id and account id by date wise, by month wise, by year wise
 **`MySQL query for DAY:`**
 ```mysql
-select day,count(trans_id) as transactions,count(account_id) as accounts from completedtrans group by day;
+select day,count(trans_id) as transactions,
+count(account_id) as accounts
+from completedtrans group by day;
 ```
  **`output for DAY:`**
 ```mysql
@@ -241,7 +250,9 @@ select year,count(trans_id) as transactions,count(account_id) as accounts from c
 ### Scenario 7: Which is created highly (transaction’s Id or Account Id’s)
 **`MySQL query:`**
 ```mysql
-select count(trans_id) as transactions,count(account_id) as accounts from completedtrans;
+select count(trans_id) as transactions,
+count(account_id) as accounts
+from completedtrans;
 ```
  **`output:`**
 ```mysql
@@ -287,7 +298,9 @@ load data local infile '~/local_capstone_project/completedclient.csv' into table
 ### Scenario 8: List all client id’s (gender) and age wise (>45)
 **`MySQL query:`**
 ```mysql
-select client_id,sex,age from completedclient where age>45 limit 10;
+select client_id,sex,age 
+from completedclient where age>45
+limit 10;
 ```
  **`output:`**
 ```mysql
@@ -311,7 +324,10 @@ select client_id,sex,age from completedclient where age>45 limit 10;
 ### Scenario 9: Check if year wise more female or male accounts are created. 
 **`MySQL query:`**
 ```mysql
-select year,count(case when(sex)='Male'then 1 end)as Male,count(case when(sex)='Female'then 1 end) as Female from completedclient group by year;
+select year,
+count(case when(sex)='Male'then 1 end)as Male,
+count(case when(sex)='Female'then 1 end) as Female 
+from completedclient group by year;
 ```
  **`output:`**
 ```mysql
