@@ -37,7 +37,9 @@ set hive.cli.print.header=true;
 ### Scenario 1: Highest Interest rate by loan id wise and only for home Loan.
 **`HIVE query:`**
 ```mysql
-select loan_id,interest_rate_percent,purpose from luxuryloanportfolio where purpose='home' order by interest_rate_percent desc;
+select loan_id,interest_rate_percent,purpose
+from luxuryloanportfolio where purpose='home'
+order by interest_rate_percent desc;
 ```
  **`output:`**
 ```hive
@@ -56,7 +58,8 @@ order by interest_rate_percent desc limit 1;
 ```mysql
 create external table scenario1_external(loan_id int,interest_rate_percent decimal,purpose string)
 row format delimited fields terminated by ','
-location '/user/hive/warehouse/scenario1_internal/scenario1_external.txt';
+location '/user/hive/warehouse/scenario1_internal/
+scenario1_external.txt';
 ```
 **`HIVE query to insert overwrite contents of internal table in external table:`**
 ```mysql
