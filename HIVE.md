@@ -56,7 +56,8 @@ order by interest_rate_percent desc limit 1;
 ```
 **`HIVE query to create an external table:`**
 ```mysql
-create external table scenario1_external(loan_id int,interest_rate_percent decimal,purpose string)
+create external table scenario1_external(loan_id
+int,interest_rate_percent decimal,purpose string)
 row format delimited fields terminated by ','
 location '/user/hive/warehouse/scenario1_internal/
 scenario1_external.txt';
