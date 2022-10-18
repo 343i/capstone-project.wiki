@@ -329,11 +329,18 @@ insert overwrite table scenario8_external select * from scenario8_internal;
      property_value                          int,
      firstname                               string,
      lastname                                string
- ) partitioned by (purpose string) row format delimited fields terminated by ',' ;
+ ) partitioned by (purpose string)
+row format delimited fields
+terminated by ',' ;
  ```
 
  ```mysql
- insert overwrite table hive_luxuryloanportfolio_partition partition(purpose) select loan_id,funded_amount,interest_rate_percent,interest_rate,loan_balance,property_value,firstname,lastname,purpose from hive_luxuryloanportfolio limit 25;
+insert overwrite table hive_luxuryloanportfolio_partition
+partition(purpose) select loan_id,funded_amount,
+interest_rate_percent,interest_rate,
+loan_balance,property_value,
+firstname,lastname,purpose
+from hive_luxuryloanportfolio limit 25;
  ```
 
 ### Scenario 1: Highest Interest rate by loan id wise and only for home Loan.
@@ -365,7 +372,11 @@ Time taken: 19.437 seconds, Fetched: 1 row(s)
  ```
 
  ```mysql
- insert overwrite table hive_luxuryloanportfolio_bucket select loan_id,funded_amount,interest_rate_percent,interest_rate,loan_balance,property_value,firstname,lastname,purpose from hive_luxuryloanportfolio;
+ insert overwrite table hive_luxuryloanportfolio_bucket
+select loan_id,funded_amount,interest_rate_percent,
+interest_rate,loan_balance,property_value,
+firstname,lastname,purpose
+from hive_luxuryloanportfolio;
  ```
 
  ```
@@ -373,7 +384,11 @@ Time taken: 19.437 seconds, Fetched: 1 row(s)
  ```
 
  ```mysql
- select loan_id,interest_rate_percent,purpose from hive_luxuryloanportfolio_bucket tablesample (bucket 2 out of 3 on purpose where purpose='home' order by interest_rate_percent desc;
+ select loan_id,interest_rate_percent,purpose from
+hive_luxuryloanportfolio_bucket
+tablesample (bucket 2 out of 3
+on purpose where purpose='home')
+order by interest_rate_percent desc;
  ```
 
 **`output:`**
