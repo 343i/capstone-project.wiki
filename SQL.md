@@ -205,7 +205,9 @@ from completedtrans group by day;
 
 **`MySQL query for MONTH:`**
 ```mysql
-select month,count(trans_id) as transactions,count(account_id) as accounts from completedtrans group by month;
+select month,count(trans_id) as transactions,
+count(account_id) as accounts 
+from completedtrans group by month;
 ```
  **`output for YEAR:`**
 ```mysql
