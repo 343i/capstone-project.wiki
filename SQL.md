@@ -232,7 +232,9 @@ from completedtrans group by month;
 
 **`MySQL query for YEAR:`**
 ```mysql
-select year,count(trans_id) as transactions,count(account_id) as accounts from completedtrans group by year;
+select year,count(trans_id) as transactions,
+count(account_id) as accounts 
+from completedtrans group by year;
 ```
  **`output for YEAR:`**
 ```mysql
